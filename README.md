@@ -16,3 +16,10 @@ Les douze applications GitHub Pages sont chargées à la demande dans des cadres
 ## Publication
 
 GitHub Pages → Deploy from a branch → main → / (root). Aucun build. Connexion requise pour le logo et les modules. En local, lancer `python -m http.server 8000` puis ouvrir http://localhost:8000.
+
+## Fichiers du prototype
+
+- `index.html` — accueil, navigation et recherche
+- `assets/studio.css` — thème et mise en page adaptative
+- `assets/studio.js` — navigation et chargement des 12 applications hébergées séparément
+- `assets/horizon.webp`, `assets/logo-da.png`, `assets/da-favicon.ico` — visuels locaux
