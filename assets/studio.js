@@ -22,7 +22,7 @@ $('groups').innerHTML=[['Planifier',0,4],['Suivre et analyser',4,7],['Apprendre 
 $('today').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
 function launch(){
  $('intro').hidden=true;document.querySelector('header').inert=false;document.querySelector('main').inert=false;
- (active?$('current'):$('welcome')).focus({preventScroll:true})
+ if(active) $('current').focus({preventScroll:true})
 }
 document.querySelector('header').inert=true;document.querySelector('main').inert=true;
 
@@ -44,7 +44,7 @@ function route(){
  document.title=(m?m[1]:'Accueil')+' · DA Studio';
  if(!m){
  if(order.length){$('recent').hidden=false;$('openList').innerHTML=order.slice(0,3).map(id=>card(find(id))).join('');$('welcome').textContent='Reprends là où tu en étais.';$('resume').textContent='Reprendre · '+find(order[0])[1]+' →';$('resume').href='#'+order[0]}
- $('home').scrollTop=0;$('welcome').focus({preventScroll:true});return}
+ $('home').scrollTop=0;if($('intro').hidden) $('home').focus({preventScroll:true});return}
  order=[active,...order.filter(k=>k!==active)];
  const url='https://carwars.github.io/'+m[2]+'/';
  $('current').textContent=m[1];$('current').focus();$('related').href='#'+m[4];$('related').textContent=find(m[4])[1]+' →';$('external').href=url;
