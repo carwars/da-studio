@@ -8,6 +8,7 @@ const modules=[
 ['suivi','Daily Tracker','da-daily-tracker','Saisir le ressenti et l’activité du jour','bilan','M2 12h5l3-8 4 16 3-8h5'],
 ['bilan','Bilan','da-bilan-studio','Analyser la semaine et rédiger le bilan','suivi','M4 3v17h17M8 16v-4m5 4V6m5 10V9'],
 ['bio','Bio Studio','DA-Bio-Studio','Comparer les relevés biologiques','bilan','M8 3h8m-6 0v7L4 20h16l-6-10V3M8 14h8'],
+['anatomie','Anatomie musculaire','da-studio/anatomie','Explorer les neuf planches de DA Learning','exercices','M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14'],
 ['croissance','Croissance musculaire','da-croissance-musculaire','Comprendre l’hypertrophie','exercices','M3 18l7-7 4 4 7-10m-7 0h7v7'],
 ['gras','Perte de gras','da-perte-de-gras','Explorer les mécanismes énergétiques','nutrition','M12 2C7 9 5 11 5 15a7 7 0 0 0 14 0C19 11 16 8 12 2Z'],
 ['complements','Compléments','da-learn-studio-complements','Découvrir les huit fiches pédagogiques','nutrition','M5 19q-4-4 0-8l6-6q4-4 8 0t0 8l-6 6q-4 4-8 0ZM8 8l8 8'],
@@ -18,7 +19,7 @@ const find=id=>modules.find(m=>m[0]===id), frames=new Map();
 let active,order=[],timer;
 function icon(m){return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+m[5]+'"/></svg>'}
 function card(m){return '<a class="card" href="#'+m[0]+'">'+icon(m)+'<div><strong>'+m[1]+'</strong><span>'+m[3]+'</span></div><i aria-hidden="true">→</i></a>'}
-$('groups').innerHTML=[['Planifier',0,4],['Suivre et analyser',4,7],['Apprendre et explorer',7,12]].map(([label,a,b])=>'<h2>'+label+'</h2><div class="grid">'+modules.slice(a,b).map(card).join('')+'</div>').join('');
+$('groups').innerHTML=[['Planifier',0,4],['Suivre et analyser',4,7],['Apprendre et explorer',7,13]].map(([label,a,b])=>'<h2>'+label+'</h2><div class="grid">'+modules.slice(a,b).map(card).join('')+'</div>').join('');
 $('today').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
 function launch(){
  $('intro').hidden=true;document.querySelector('header').inert=false;document.querySelector('main').inert=false;
